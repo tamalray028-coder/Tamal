@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamal | Brand identity and design studio</title>
+<meta name="description" content="Tamal is a design studio for logos, brand identity, packaging and websites.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef9f8;--ink:#0e3a3d;--mid:#46696b;--coral:#ff5a3c;--aqua:#bfe8e3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.06rem/1.65 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Syne,system-ui,sans-serif;line-height:1.05}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.2rem 6vw;position:relative;z-index:2}
+nav a{text-decoration:none;margin-left:1.4rem}.logo{font-size:1.6rem;font-weight:800;margin:0}
+header{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:relative;margin:auto 6vw 8vh;max-width:34rem;pointer-events:none}
+.intro>*{pointer-events:auto}
+h1{font-size:clamp(2.6rem,6vw,5rem);margin-bottom:1rem}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:2rem}
+.btn{font:600 1rem 'Instrument Sans',sans-serif;display:inline-block;border:2px solid var(--ink);border-radius:2rem;padding:.7rem 1.4rem;margin:1.2rem .5rem 0 0;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.solid{background:var(--coral);border-color:var(--coral)}
+section{padding:6rem 6vw}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem 3rem;padding:1.8rem 0;border-top:1px solid #0e3a3d33}
+.row h3{font-size:1.6rem}
+#process{background:var(--ink);color:var(--bg)}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2rem;padding-left:1.2rem}
+form{display:grid;gap:1rem;max-width:34rem}
+input,textarea{width:100%;font:inherit;padding:.7rem;border:1px solid var(--mid);border-radius:.4rem;background:#fff}
+.hp{position:absolute;left:-9999px}
+footer{padding:2rem 6vw;background:var(--aqua)}
+@media(min-width:800px){.intro{margin-block:auto}}
+@media(max-width:799px){.intro{background:#eef9f8cc;margin:auto 0 0;padding:1.5rem 6vw 2.5rem}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><b class="logo">Tamal</b><div><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></div></nav>
+<div class="intro">
+<h1>Brands that move like they’re alive</h1>
+<p>Tamal is a design studio. We shape your name, logo, colours and everything they appear on into one identity people recognise.</p>
+<a class="btn solid" href="#contact">Start a project</a>
+<button class="btn" id="open" aria-pressed="false">Take it apart</button>
+</div>
+</header>
+<main>
+<section id="services">
+<h2>What we design</h2>
+<div class="row"><h3>Brand identity</h3><p>Logo, colour, typography and a clear guide so your brand looks the same everywhere.</p></div>
+<div class="row"><h3>Packaging and print</h3><p>Boxes, labels, cards, menus and posters, prepared ready for your printer.</p></div>
+<div class="row"><h3>Websites</h3><p>Fast, responsive sites that carry your identity onto every screen.</p></div>
+<div class="row"><h3>Social media design</h3><p>Templates and campaign artwork your team can keep using.</p></div>
+</section>
+<section id="process">
+<h2>How a project runs</h2>
+<ol>
+<li><h3>Listen</h3><p>You tell us about your business, customers and goals.</p></li>
+<li><h3>Explore</h3><p>We sketch distinct directions and you choose one.</p></li>
+<li><h3>Refine</h3><p>We sharpen the chosen design with your feedback.</p></li>
+<li><h3>Hand over</h3><p>You receive final files and a guide for using them.</p></li>
+</ol>
+</section>
+<section id="contact">
+<h2>Tell us what you’re building</h2>
+<form action="contact.php" method="post">
+<label>Your name<input name="name" required></label>
+<label>Email<input name="email" type="email" required></label>
+<label>About your project<textarea name="message" rows="5" required></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn solid">Send message</button>
+</form>
+</section>
+</main>
+<footer>© 2026 Tamal. Brand identity and design.</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const c=document.getElementById('gl'),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);
+cam.position.set(0,.4,13);
+scene.add(new THREE.HemisphereLight(0xffffff,0x3a8f88,2.4));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(4,6,5);scene.add(sun);
+const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.3,...o});
+const jelly=new THREE.Group();scene.add(jelly);
+const glass=mat(0x46c9bf,{transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false});
+const petals=[...Array(8)].map((_,i)=>{
+  const g=new THREE.SphereGeometry(1.5,12,16,i*Math.PI/4+.03,Math.PI/4-.06,0,Math.PI/2);
+  const m=new THREE.Mesh(g,glass);jelly.add(m);
+  const a=i*Math.PI/4+Math.PI/8;
+  m.userData.dir=new THREE.Vector3(-Math.cos(a),.35,Math.sin(a));
+  return m;
+});
+const core=new THREE.Mesh(new THREE.TorusKnotGeometry(.45,.13,90,12),mat(0xff5a3c));
+core.position.y=.6;jelly.add(core);
+const hoop=new THREE.Mesh(new THREE.TorusGeometry(1.45,.07,10,64),mat(0x0e3a3d,{metalness:.6}));
+hoop.rotation.x=Math.PI/2;jelly.add(hoop);
+const N=22,link=new THREE.SphereGeometry(1,12,8);
+const arms=new THREE.InstancedMesh(link,mat(0xf6f8f7),8*N);
+arms.frustumCulled=false;jelly.add(arms);
+const d=new THREE.Object3D();
+let target=0,open=0,time=0,last=0;
+const btn=document.getElementById('open');
+btn.onclick=()=>{target=1-target;btn.textContent=target?'Put it back':'Take it apart';btn.setAttribute('aria-pressed',!!target)};
+function size(){
+  const w=c.clientWidth,h=c.clientHeight;
+  r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.setSize(w,h,false);
+  cam.aspect=w/h;
+  if(w>=800)cam.setViewOffset(w,h,-w*.22,0,w,h);else cam.setViewOffset(w,h,0,h*.2,w,h);
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',size);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+r.setAnimationLoop(now=>{
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!still)time+=dt;
+  open+=(target-open)*.06;
+  const pulse=Math.sin(time*2.4);
+  jelly.position.y=.8+Math.sin(time*.9)*.18;
+  jelly.rotation.y=time*.15;
+  petals.forEach(p=>{p.position.copy(p.userData.dir).multiplyScalar(open*.9);p.scale.set(1+pulse*.03,1-pulse*.04,1+pulse*.03)});
+  core.position.y=.6+open*1.4;core.rotation.y=time;
+  for(let a=0;a<8;a++)for(let i=0;i<N;i++){
+    const ang=a*Math.PI/4,u=i/N;
+    const rad=1.15+Math.sin(u*4-time*2+a)*.25*u+open*(.4+u);
+    d.position.set(Math.cos(ang)*rad,-i*(.17+open*.04)-.15,Math.sin(ang)*rad);
+    d.scale.setScalar(.14*(1-u*.7));d.updateMatrix();arms.setMatrixAt(a*N+i,d.matrix);
+  }
+  arms.instanceMatrix.needsUpdate=true;
+  r.render(scene,cam);
+});
+</script>
+</body>
+</html>
